@@ -1,6 +1,6 @@
 import MovieCard from "./MovieCard";
 
-export default function Movies({ movies }) {
+export default function Movies({ movies, onMoreDetails }) {
   return (
     <div className="d-flex flex-wrap justify-content-center">
       {/*TODO: remove html tags from movie description*/}
@@ -10,6 +10,9 @@ export default function Movies({ movies }) {
           title={movie.title}
           description={movie.description}
           imageUrl={movie.imageUrl}
+          onMoreDetails={() => {
+            onMoreDetails(movie.id);
+          }}
         />
       ))}
     </div>

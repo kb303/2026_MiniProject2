@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Container from "react-bootstrap/Container";
 import Form from "react-bootstrap/Form";
@@ -6,14 +7,23 @@ import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "react-bootstrap/Image";
 import profile from "../assets/profile.svg";
+import GenreDropdown from "./GenreDropdown";
 
-export default function NavBar() {
-  function createDropdown(name) {
-    //TODO: create functionality to create each dropdown
-  }
+export default function NavBar({
+  genres,
+  selectedGenre,
+  onSelectGenre,
+  reloadPage,
+}) {
+  const [query, setQuery] = useState("");
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+    onSelectGenre(selectedGenre || "All", query.trim());
+  };
 
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
+    <Navbar sticky="top" expand="lg" className="bg-body-tertiary">
       <Container fluid>
         <Navbar.Toggle aria-controls="navbarScroll" />
         <Navbar.Collapse id="navbarScroll">
@@ -22,26 +32,27 @@ export default function NavBar() {
             style={{ maxHeight: "100px" }}
             navbarScroll
           >
-            <Nav.Link href="#action1">Home</Nav.Link>
-            <NavDropdown title="Genre" id="navbarScrollingDropdown">
-              <NavDropdown.Item href="#action3">Action</NavDropdown.Item>
-              <NavDropdown.Item href="#action4">
-                Another action
-              </NavDropdown.Item>
-              <NavDropdown.Divider />
-              <NavDropdown.Item href="#action5">
-                Something else here
-              </NavDropdown.Item>
-            </NavDropdown>
+            <Nav.Link href="#" onClick={reloadPage}>
+              Home
+            </Nav.Link>
+            <GenreDropdown
+              genres={genres}
+              selectedGenre={selectedGenre}
+              onSelectGenre={onSelectGenre}
+            />
           </Nav>
-          <Form className="d-flex mx-auto w-75">
+          <Form className="d-flex mx-auto w-75" onSubmit={handleSearchSubmit}>
             <Form.Control
               type="search"
               placeholder="Search"
               className="me-2"
               aria-label="Search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
             />
-            <Button variant="outline-success">Search</Button>
+            <Button type="submit" variant="outline-success">
+              Search
+            </Button>
           </Form>
           {/*TODO: make the icon bigger and into a button dropdown*/}
           <Image src={profile} rounded />
