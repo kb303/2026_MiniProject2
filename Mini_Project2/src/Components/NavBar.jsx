@@ -8,13 +8,12 @@ import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "react-bootstrap/Image";
 import profile from "../assets/profile.svg";
 import GenreDropdown from "./GenreDropdown";
+import UserSideBar from "./UserSideBar";
+import { useNavigate } from "react-router-dom";
 
-export default function NavBar({
-  genres,
-  selectedGenre,
-  onSelectGenre,
-  reloadPage,
-}) {
+export default function NavBar({ genres, selectedGenre, onSelectGenre }) {
+  const navigate = useNavigate();
+
   const [query, setQuery] = useState("");
 
   const handleSearchSubmit = (event) => {
@@ -32,7 +31,7 @@ export default function NavBar({
             style={{ maxHeight: "100px" }}
             navbarScroll
           >
-            <Nav.Link href="#" onClick={reloadPage}>
+            <Nav.Link href="#" onClick={() => navigate("/")}>
               Home
             </Nav.Link>
             <GenreDropdown
@@ -54,8 +53,8 @@ export default function NavBar({
               Search
             </Button>
           </Form>
-          {/*TODO: make the icon bigger and into a button dropdown*/}
-          <Image src={profile} rounded />
+          {/*xTODO: make the icon bigger and into a button dropdown*/}
+          <UserSideBar />
         </Navbar.Collapse>
       </Container>
     </Navbar>

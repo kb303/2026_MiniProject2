@@ -1,9 +1,9 @@
 import MovieCard from "./MovieCard";
 
-export default function Movies({ movies, onMoreDetails }) {
+export default function Movies({ movies, onMoreDetails, putInWatchList }) {
   return (
     <div className="d-flex flex-wrap justify-content-center">
-      {/*TODO: remove html tags from movie description*/}
+      {/*xTODO: remove html tags from movie description*/}
       {movies.map((movie, index) => (
         <MovieCard
           key={movie.id ?? movie._id ?? movie.key ?? index}
@@ -13,6 +13,7 @@ export default function Movies({ movies, onMoreDetails }) {
           onMoreDetails={() => {
             onMoreDetails(movie.id);
           }}
+          putInWatchList={() => putInWatchList(movie)}
         />
       ))}
     </div>

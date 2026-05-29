@@ -15,7 +15,7 @@ export default function GenreDropdown({
     "New Option",
   ];
 
-  const [selectedValue, setSelectedValue] = useState("Select an option");
+  const [selectedValue, setSelectedValue] = useState("Select Genre");
 
   const handleSelect = (eventKey) => {
     setSelectedValue(eventKey);

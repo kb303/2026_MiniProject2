@@ -17,6 +17,7 @@ const movieReducer = (state, action) => {
 export default function MovieProvider({ children }) {
   const [movieList, dispatch] = useReducer(movieReducer, []);
   const [genreList, dispatchGenre] = useReducer(movieReducer, []);
+  const [watchList, setWatchList] = useState([]);
   const [selectedGenre, setSelectedGenre] = useState("All");
   const [selectedMovie, setSelectedMovie] = useState(null);
 
@@ -50,14 +51,26 @@ export default function MovieProvider({ children }) {
   }, []);
 
   //  Reload the page to reset all states and fetch the original list of movies
-  const reloadPage = () => {
-    window.location.reload();
-  };
 
   const seeMoreDetails = (movieId) => {
     const movie = movieList.find((movie) => movie.id === movieId);
     if (movie) {
       setSelectedMovie(movie);
+    }
+  };
+
+  const getWatchList = async () => {
+    const response = await axios.get("/api/movies/watchlist");
+    setWatchList(Array.isArray(response.data) ? response.data : []);
+    return Array.isArray(response.data) ? response.data : [];
+  };
+
+  const addToWatchList = async (movie) => {
+    try {
+      await axios.post("/api/movies/watchlist", { movieId: movie.id });
+      await getWatchList();
+    } catch (error) {
+      console.error("Error adding to watchlist:", error);
     }
   };
 
@@ -78,8 +91,10 @@ export default function MovieProvider({ children }) {
         setSelectedGenre,
         selectedMovie,
         clearSelectedMovie,
-        reloadPage,
         seeMoreDetails,
+        getWatchList,
+        watchList,
+        addToWatchList,
       }}
     >
       {children}

@@ -1,9 +1,8 @@
 import { useContext } from "react";
-import NavBar from "./Components/NavBar";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { MovieContext } from "./Contexts/MovieContext";
-import Movies from "./Components/Movies";
-import MoreMovieDetails from "./Components/MoreMovieDetails";
+
+import MovieRoutes from "./Routes/MovieRoutes";
 
 function App() {
   const {
@@ -19,21 +18,7 @@ function App() {
 
   return (
     <>
-      <NavBar
-        genres={genreList}
-        selectedGenre={selectedGenre}
-        onSelectGenre={filterShowsByGenre}
-        reloadPage={reloadPage}
-      />
-      <Movies movies={movieList} onMoreDetails={seeMoreDetails} />
-      {selectedMovie && (
-        <MoreMovieDetails
-          title={selectedMovie.title}
-          description={selectedMovie.description}
-          imageUrl={selectedMovie.imageUrl}
-          onClose={clearSelectedMovie}
-        />
-      )}
+      <MovieRoutes />
     </>
   );
 }

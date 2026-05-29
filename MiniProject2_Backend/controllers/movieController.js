@@ -5,6 +5,30 @@ const data = fetch("https://api.tvmaze.com/shows").then((response) =>
   }),
 );
 
+const watchList = new Set();
+
+const getWatchList = () => {
+  return Array.from(watchList).map((item) =>
+    typeof item === "string" ? JSON.parse(item) : item,
+  );
+};
+
+const addToWatchList = async (movieId) => {
+  const shows = await data;
+  const movie = shows.find((show) => show.id === movieId);
+  if (movie) {
+    const movieObj = {
+      id: movie.id,
+      title: movie.name,
+      description: movie.summary,
+      imageUrl: movie.image?.medium || "",
+    };
+    watchList.add(JSON.stringify(movieObj));
+    return movieObj;
+  }
+  return null;
+};
+
 let currentSearch = "";
 
 const displayAllShows = async () => {
@@ -73,4 +97,6 @@ module.exports = {
   filteredShows,
   displayAllShows,
   getGenres,
+  getWatchList,
+  addToWatchList,
 };
