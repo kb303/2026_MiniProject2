@@ -48,6 +48,7 @@ export default function MovieProvider({ children }) {
     };
     getMovies();
     getGenres();
+    getWatchList();
   }, []);
 
   //  Reload the page to reset all states and fetch the original list of movies
@@ -65,12 +66,33 @@ export default function MovieProvider({ children }) {
     return Array.isArray(response.data) ? response.data : [];
   };
 
+  const isMovieInWatchList = (movieId) => {
+    return watchList.some((movie) => movie.id === movieId);
+  };
+
   const addToWatchList = async (movie) => {
     try {
       await axios.post("/api/movies/watchlist", { movieId: movie.id });
       await getWatchList();
     } catch (error) {
       console.error("Error adding to watchlist:", error);
+    }
+  };
+
+  const removeFromWatchList = async (movie) => {
+    try {
+      await axios.delete(`/api/movies/watchlist/${movie.id}`);
+      await getWatchList();
+    } catch (error) {
+      console.error("Error removing from watchlist:", error);
+    }
+  };
+
+  const toggleWatchListItem = async (movie) => {
+    if (isMovieInWatchList(movie.id)) {
+      await removeFromWatchList(movie);
+    } else {
+      await addToWatchList(movie);
     }
   };
 
@@ -94,7 +116,10 @@ export default function MovieProvider({ children }) {
         seeMoreDetails,
         getWatchList,
         watchList,
+        isMovieInWatchList,
         addToWatchList,
+        removeFromWatchList,
+        toggleWatchListItem,
       }}
     >
       {children}

@@ -15,6 +15,7 @@ export default function MovieCard({
   imageUrl,
   onMoreDetails,
   putInWatchList,
+  isInWatchList = false,
 }) {
   const cleanDescription = truncateText(description, 100);
 
@@ -28,13 +29,12 @@ export default function MovieCard({
           More Details
         </Button>
 
-        {/*TODO: make button disabled if movie is already in watchlist and change it to finished*/}
         <Button
-          variant="outline-success"
+          variant={isInWatchList ? "secondary" : "outline-success"}
           className="mt-2"
           onClick={putInWatchList}
         >
-          Add to Watchlist
+          {isInWatchList ? "Currently Watching" : "Add to Watchlist"}
         </Button>
       </Card.Body>
     </Card>

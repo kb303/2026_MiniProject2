@@ -14,6 +14,8 @@ export default function HomePage() {
     selectedMovie,
     clearSelectedMovie,
     addToWatchList,
+    toggleWatchListItem,
+    watchList,
   } = useContext(MovieContext);
 
   return (
@@ -25,8 +27,9 @@ export default function HomePage() {
       />
       <Movies
         movies={movieList}
+        watchList={watchList}
         onMoreDetails={seeMoreDetails}
-        putInWatchList={addToWatchList}
+        putInWatchList={toggleWatchListItem}
       />
       {selectedMovie && (
         <MoreMovieDetails

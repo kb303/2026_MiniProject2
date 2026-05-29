@@ -22,10 +22,29 @@ const addToWatchList = async (movieId) => {
       title: movie.name,
       description: movie.summary,
       imageUrl: movie.image?.medium || "",
+      genres: movie.genres || [],
     };
     watchList.add(JSON.stringify(movieObj));
     return movieObj;
   }
+  return null;
+};
+
+const removeFromWatchList = async (movieId) => {
+  const itemToRemove = Array.from(watchList).find((item) => {
+    const parsed = typeof item === "string" ? JSON.parse(item) : item;
+    return parsed.id === movieId;
+  });
+
+  if (itemToRemove) {
+    watchList.delete(itemToRemove);
+    const parsed =
+      typeof itemToRemove === "string"
+        ? JSON.parse(itemToRemove)
+        : itemToRemove;
+    return parsed;
+  }
+
   return null;
 };
 
@@ -99,4 +118,5 @@ module.exports = {
   getGenres,
   getWatchList,
   addToWatchList,
+  removeFromWatchList,
 };
