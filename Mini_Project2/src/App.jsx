@@ -1,17 +1,16 @@
-import { useState } from "react";
-import MovieCard from "./Components/MovieCard";
+import { useContext } from "react";
 import NavBar from "./Components/NavBar";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { MovieContext } from "./Contexts/MovieContext";
+import Movies from "./Components/Movies";
 
 function App() {
+  const { movieList } = useContext(MovieContext);
+
   return (
     <>
       <NavBar />
-      <MovieCard
-        title="The Shawshank Redemption"
-        description="Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency."
-        imageUrl="https://m.media-amazon.com/images/I/51NiGlapXlL._AC_.jpg"
-      />
+      <Movies movies={movieList} />
     </>
   );
 }

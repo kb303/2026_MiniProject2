@@ -5,12 +5,16 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import Image from "react-bootstrap/Image";
+import profile from "../assets/profile.svg";
 
 export default function NavBar() {
+  function createDropdown(name) {
+    //TODO: create functionality to create each dropdown
+  }
+
   return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container fluid>
-        <Navbar.Brand href="#">Navbar scroll</Navbar.Brand>
         <Navbar.Toggle aria-controls="navbarScroll" />
         <Navbar.Collapse id="navbarScroll">
           <Nav
@@ -30,7 +34,7 @@ export default function NavBar() {
               </NavDropdown.Item>
             </NavDropdown>
           </Nav>
-          <Form className="d-flex justify-content-center">
+          <Form className="d-flex mx-auto w-75">
             <Form.Control
               type="search"
               placeholder="Search"
@@ -39,7 +43,8 @@ export default function NavBar() {
             />
             <Button variant="outline-success">Search</Button>
           </Form>
-          <Image src="holder.js/171x180" rounded />
+          {/*TODO: make the icon bigger and into a button dropdown*/}
+          <Image src={profile} rounded />
         </Navbar.Collapse>
       </Container>
     </Navbar>
