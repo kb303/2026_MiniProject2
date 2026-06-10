@@ -13,8 +13,20 @@ const getWatchList = () => {
   );
 };
 
+// Normalize different API response shapes into a plain array of show objects
+function normalizeShows(raw) {
+  if (!raw) return [];
+  if (!Array.isArray(raw)) return [];
+  // If search endpoint was used, items look like { score, show }
+  if (raw.length > 0 && raw[0].show) {
+    return raw.map((item) => item.show || null).filter(Boolean);
+  }
+  return raw;
+}
+
 const addToWatchList = async (movieId) => {
-  const shows = await data;
+  const raw = await data;
+  const shows = normalizeShows(raw);
   const movie = shows.find((show) => show.id === movieId);
   if (movie) {
     const movieObj = {
@@ -51,7 +63,8 @@ const removeFromWatchList = async (movieId) => {
 let currentSearch = "";
 
 const displayAllShows = async () => {
-  const shows = await data;
+  const raw = await data;
+  const shows = normalizeShows(raw);
   return shows
     .map((show) => {
       const year = dateFormat(show.premiered);
@@ -67,10 +80,11 @@ const displayAllShows = async () => {
 };
 
 const getGenres = async () => {
-  const shows = await data;
+  const raw = await data;
+  const shows = normalizeShows(raw);
   const genres = new Set();
   shows.forEach((show) => {
-    if (show.genres) {
+    if (show && show.genres) {
       show.genres.forEach((genre) => genres.add(genre));
     }
   });
@@ -78,7 +92,8 @@ const getGenres = async () => {
 };
 
 const filteredShows = async (genre, searchTerm = "") => {
-  const shows = await data;
+  const raw = await data;
+  const shows = normalizeShows(raw);
   return shows
     .filter((show) => {
       const showGenres = show.genres || [];
@@ -89,7 +104,7 @@ const filteredShows = async (genre, searchTerm = "") => {
         showGenres.includes(genre);
       const searchMatch =
         !searchTerm ||
-        show.name.toLowerCase().includes(searchTerm.toLowerCase());
+        (show.name || "").toLowerCase().includes(searchTerm.toLowerCase());
       return genreMatch && searchMatch;
     })
     .map((show) => {
